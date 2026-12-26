@@ -17,6 +17,9 @@
     <!-- for auto connect service -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-permission android:name="android.permission.REQUEST_COMPANION_RUN_IN_BACKGROUND" />
 
     <uses-feature android:name="android.hardware.bluetooth" />
@@ -53,6 +56,11 @@
         <activity
             android:name=".TestActivity"
             android:exported="false" />
+
+        <service
+            android:name=".features.masking.MaskingService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback|microphone" />
 
         <service
             android:name=".features.soundcoredevice.service.DeviceService"

@@ -34,6 +34,7 @@ import com.oppzippy.openscq30.lib.wrapper.Value
 import com.oppzippy.openscq30.ui.devicesettings.screens.CategorySelectionScreen
 import com.oppzippy.openscq30.ui.devicesettings.screens.Disconnected
 import com.oppzippy.openscq30.ui.devicesettings.screens.EditQuickPresetPage
+import com.oppzippy.openscq30.ui.devicesettings.screens.MaskingScreen
 import com.oppzippy.openscq30.ui.devicesettings.screens.MigrateLegacyEqualizerProfilesScreen
 import com.oppzippy.openscq30.ui.devicesettings.screens.QuickPresetsScreen
 import com.oppzippy.openscq30.ui.devicesettings.screens.SettingCategoryScreen
@@ -120,6 +121,7 @@ private fun DeviceSettingsNavigationScreen(
 
     val listedScreens: MutableList<ScreenInfo> =
         categoryIds.map { Screen.SettingsCategory(it).screenInfo() }.toMutableList()
+    listedScreens.add(Screen.Masking.screenInfo)
     listedScreens.add(Screen.QuickPresets.screenInfo)
     listedScreens.add(Screen.StatusNotification.screenInfo)
     listedScreens.add(Screen.MigrateLegacyEqualizerProfiles.screenInfo)
@@ -212,6 +214,8 @@ private fun DeviceSettingsNavigationScreen(
                     setSettings = setSettingValues,
                 )
             }
+
+            composable<Screen.Masking> { MaskingScreen() }
 
             composable<Screen.QuickPresets> {
                 val quickPresets by quickPresetsFlow.collectAsState(emptyList())

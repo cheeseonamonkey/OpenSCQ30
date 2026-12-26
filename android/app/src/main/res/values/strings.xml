@@ -1,5 +1,13 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">OpenSCQ30</string>
+    <string name="masking_title">Acoustic masking</string>
+    <string name="masking_description">Play low-level shaped noise through headphones. Adaptive mode adjusts the masking level using microphone sound measurements. This is not active noise cancellation. Start at a low volume.</string>
+    <string name="masking_volume">Masking level: %1$d%% of maximum</string>
+    <string name="masking_adaptive">Adapt to ambient sound</string>
+    <string name="masking_microphone_permission">Microphone access is needed for adaptive masking</string>
+    <string name="masking_start">Start masking</string>
+    <string name="masking_stop">Stop masking</string>
+    <string name="masking_active">Masking playback active</string>
     <string name="equalizer">Equalizer</string>
     <string name="hz">%1$d Hz</string>
     <string name="loading">Loading</string>

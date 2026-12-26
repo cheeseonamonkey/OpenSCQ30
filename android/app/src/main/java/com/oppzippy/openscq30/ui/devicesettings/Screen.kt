@@ -35,6 +35,11 @@ sealed class Screen {
     }
 
     @Serializable
+    data object Masking : Screen() {
+        val screenInfo = ScreenInfo(this, StringResourceOrString.StringResource(R.string.masking_title), R.drawable.speaker_24px)
+    }
+
+    @Serializable
     data object QuickPresets : Screen() {
         val screenInfo =
             ScreenInfo(
